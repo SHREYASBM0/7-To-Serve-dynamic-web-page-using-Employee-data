@@ -1,0 +1,53 @@
+<div class="login-box">
+  <h1>Login Form</h1>
+
+  <form [formGroup]="loginForm">
+    <label>Email</label>
+    <input
+      type="email"
+      formControlName="email"
+      required
+      placeholder="Enter email"
+    >
+    <p *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+      Enter a valid email address.
+    </p>
+
+    <label>Password</label>
+    <input
+      type="password"
+      formControlName="password"
+      required
+      minlength="6"
+      placeholder="Enter password"
+    >
+    <p *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+      Password must contain at least 6 characters.
+    </p>
+
+    <label>Confirm Password</label>
+    <input
+      type="password"
+      formControlName="confirmPassword"
+      required
+      placeholder="Confirm password"
+    >
+    <p *ngIf="loginForm.get('confirmPassword')?.touched && loginForm.get('confirmPassword')?.invalid">
+      Confirm password is required.
+    </p>
+
+    <label>Mobile Number</label>
+    <input
+      type="text"
+      formControlName="mobileNumber"
+      required
+      pattern="[0-9]{10}"
+      placeholder="Enter 10-digit mobile number"
+    >
+    <p *ngIf="loginForm.get('mobileNumber')?.touched && loginForm.get('mobileNumber')?.invalid">
+      Enter a valid 10-digit mobile number.
+    </p>
+
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+  </form>
+</div>
